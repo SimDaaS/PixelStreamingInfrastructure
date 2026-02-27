@@ -16,8 +16,8 @@ declare global {
 document.body.onload = function() {
     Logger.InitLogging(LogLevel.Warning, true);
 
-	// Create a config object
-	const config = new Config({ useUrlParams: true });
+	// Create a config object - AutoConnect skips "Click to start" overlay
+	const config = new Config({ useUrlParams: true, initialSettings: { AutoConnect: true, AutoPlayVideo: true } });
 
 	// Create the main Pixel Streaming object for interfacing with the web-API of Pixel Streaming
 	const stream = new PixelStreaming(config);

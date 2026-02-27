@@ -1266,8 +1266,8 @@ export class WebRtcPlayerController {
         if (wantedStreamerId && messageStreamerList.ids.includes(wantedStreamerId)) {
             // if the wanted stream is in the list. we pick that
             autoSelectedStreamerId = wantedStreamerId;
-        } else if ((!wantedStreamerId || !waitForStreamer) && messageStreamerList.ids.length == 1) {
-            // otherwise, if we're not waiting for the wanted streamer and there's only one streamer, connect to it
+        } else if ((!wantedStreamerId || !waitForStreamer) && messageStreamerList.ids.length >= 1) {
+            // otherwise, if we're not waiting for the wanted streamer, auto-select the first available streamer
             autoSelectedStreamerId = messageStreamerList.ids[0];
         }
 
